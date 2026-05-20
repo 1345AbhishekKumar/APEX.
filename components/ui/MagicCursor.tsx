@@ -13,6 +13,8 @@ export const MagicCursor = () => {
       mouseY = window.innerHeight / 2;
     let cursorX = mouseX,
       cursorY = mouseY;
+    let targetScale = 1;
+    let currentScale = 1;
     let rafId = 0;
 
     const onMouseMove = (e: globalThis.MouseEvent) => {
@@ -23,7 +25,8 @@ export const MagicCursor = () => {
     const renderCursor = () => {
       cursorX += (mouseX - cursorX) * 0.2;
       cursorY += (mouseY - cursorY) * 0.2;
-      cursor.style.transform = `translate3d(calc(${cursorX}px - 50%), calc(${cursorY}px - 50%), 0)`;
+      currentScale += (targetScale - currentScale) * 0.2;
+      cursor.style.transform = `translate3d(calc(${cursorX}px - 50%), calc(${cursorY}px - 50%), 0) scale(${currentScale})`;
       rafId = requestAnimationFrame(renderCursor);
     };
 
@@ -41,6 +44,7 @@ export const MagicCursor = () => {
           cursor.style.opacity = "0";
         } else {
           cursor.classList.add("cursor-hovering");
+          targetScale = 5;
         }
       }
     };
@@ -55,6 +59,7 @@ export const MagicCursor = () => {
           cursor.style.opacity = "1";
         } else {
           cursor.classList.remove("cursor-hovering");
+          targetScale = 1;
         }
       }
     };

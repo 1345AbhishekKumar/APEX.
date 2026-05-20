@@ -50,12 +50,17 @@ export const useGlobalReveal = () => {
     };
 
     observeElements();
-    const mutationObserver = new MutationObserver(() => observeElements());
+    let debounceTimer: NodeJS.Timeout;
+    const mutationObserver = new MutationObserver(() => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => observeElements(), 100);
+    });
     mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
       mutationObserver.disconnect();
+      clearTimeout(debounceTimer);
     };
   }, []);
 };

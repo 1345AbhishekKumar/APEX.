@@ -110,14 +110,12 @@ body {
     mix-blend-mode: difference;
     pointer-events: none;
     z-index: 9999;
-    transform: translate3d(calc(50vw - 50%), calc(50vh - 50%), 0);
-    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
-    will-change: transform, width, height;
+    transform: translate3d(calc(50vw - 50%), calc(50vh - 50%), 0) scale(1);
+    transition: background-color 0.4s ease;
+    will-change: transform;
 }
 
 #magic-cursor.cursor-hovering {
-    width: 80px;
-    height: 80px;
     background: rgba(255, 255, 255, 1);
 }
 
